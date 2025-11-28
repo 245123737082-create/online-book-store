@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Select Branch — BookHub</title>
+<link rel="stylesheet" href="css/luxury.css">
+
+<style>
+  .branches { 
+    display:flex; 
+    flex-wrap:wrap; 
+    justify-content:center; 
+    gap:30px; 
+    margin-top:50px; 
+  }
+  .branch-card {
+    width:240px;
+    height:130px;
+    background:rgba(255,255,255,0.06);
+    border-radius:12px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:26px;
+    color:var(--gold);
+    font-weight:800;
+    background: linear-gradient(145deg, #143463, #0a1f45);
+    border:1px solid rgba(255,215,0,0.35);
+    cursor:pointer;
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+    transition:0.25s;
+  }
+  .branch-card:hover {
+    transform:scale(1.08);
+    box-shadow:0 0 35px rgba(255,215,0,0.35);
+  }
+</style>
+</head>
+
+<body>
+
+<button class="back-btn" onclick="window.location.href='main.html'">← Back</button>
+
+<h1 class="title" style="text-align:center;margin-top:40px;">Select Department</h1>
+<p class="subtitle" style="text-align:center;">Choose your stream to view books</p>
+
+<div class="branches">
+  <div class="branch-card" onclick="openDept('CSE')">CSE</div>
+  <div class="branch-card" onclick="openDept('ECE')">ECE</div>
+  <div class="branch-card" onclick="openDept('EEE')">EEE</div>
+  <div class="branch-card" onclick="openDept('MECH')">MECH</div>
+  <div class="branch-card" onclick="openDept('CIVIL')">CIVIL</div>
+  <div class="branch-card" onclick="openDept('OTHERS')">OTHERS</div>
+</div>
+
+<script>
+function openDept(dept) {
+  window.location.href = `catalogue.html?dept=${dept}`;
+}
+</script>
+
+</body>
+</html>

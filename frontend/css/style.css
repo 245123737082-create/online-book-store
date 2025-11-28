@@ -1,0 +1,246 @@
+/* ================================
+   GLOBAL RESET + THEME COLORS
+================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #051933; /* Navy Blue */
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+/* GOLD + WHITE CLASSES */
+.gold {
+    color: #f5c400; /* Gold */
+}
+.white {
+    color: white;
+}
+
+/* ================================
+      BUTTON STYLE (GLOBAL)
+================================ */
+.btn {
+    background: #f5c400;
+    color: black;
+    padding: 12px 28px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+    display: inline-block;
+    margin: 8px;
+    transition: 0.2s ease;
+}
+.btn:hover {
+    background: #ffdd45;
+    transform: scale(1.05);
+}
+
+/* ================================
+    1) START PAGE (MAIN LANDING)
+================================ */
+.start-page {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.start-container h1 {
+    font-size: 80px;
+    font-weight: bold;
+    color: #f5c400;
+    margin-bottom: 10px;
+}
+
+.start-container p {
+    font-size: 26px;
+    color: white;
+    margin-bottom: 30px;
+}
+
+/* ================================
+      2) WELCOME PAGE
+================================ */
+.welcome-screen {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.welcome-container h1 {
+    font-size: 60px;
+    color: #f5c400;
+    margin-bottom: 15px;
+}
+
+.welcome-container h2 {
+    font-size: 26px;
+    margin-bottom: 25px;
+}
+
+/* CENTER BUTTONS */
+.welcome-buttons {
+    margin-top: 20px;
+}
+
+/* ================================
+      AUTH FORMS (LOGIN, SIGNUP)
+================================ */
+.auth-page {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-box {
+    background: #0b2344;
+    padding: 40px;
+    border-radius: 12px;
+    width: 40%;
+    text-align: center;
+}
+
+.auth-box h1 {
+    font-size: 45px;
+    margin-bottom: 25px;
+    color: #f5c400;
+}
+
+/* Inputs */
+input {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: none;
+    font-size: 18px;
+}
+
+/* ================================
+   4) DASHBOARD
+================================ */
+.dashboard {
+    padding: 40px;
+    text-align: center;
+}
+
+.dashboard h1 {
+    font-size: 55px;
+    color: #f5c400;
+    margin-bottom: 25px;
+}
+
+.dashboard-buttons .btn {
+    margin: 15px;
+}
+
+/* ================================
+   5) BUY / SELL / CATALOG / CART
+================================ */
+.section-center {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.section-center h1 {
+    font-size: 50px;
+    margin-bottom: 20px;
+    color: #f5c400;
+}
+
+.book-card {
+    background: #0b2344;
+    padding: 20px;
+    margin: 20px auto;
+    width: 60%;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.book-card h2 {
+    font-size: 26px;
+    color: white;
+}
+
+.book-card p {
+    font-size: 18px;
+    margin: 5px 0;
+}
+
+/* Cart items */
+.cart-item {
+    background: #0b2344;
+    padding: 15px;
+    margin: 10px auto;
+    width: 50%;
+    border-radius: 10px;
+}
+
+/* ================================
+        ADMIN PANEL
+================================ */
+.admin-box {
+    text-align: center;
+    padding: 60px;
+}
+
+.admin-box h1 {
+    font-size: 55px;
+    color: #f5c400;
+}
+
+.admin-box p {
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+/* ====== START PAGE ====== */
+
+.start-container {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #06152a; /* Navy blue */
+    text-align: center;
+}
+
+.brand-title {
+    font-size: 80px;
+    font-weight: 900;
+    color: #f0c20c; /* Gold */
+    margin-bottom: 10px;
+}
+
+.tagline {
+    font-size: 32px;
+    color: #ffffff;
+    margin-bottom: 45px;
+}
+
+.start-btn {
+    font-size: 24px;
+    padding: 15px 40px;
+    background: #f0c20c;
+    color: #06152a;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.start-btn:hover {
+    background: #caa000;
+    color: #ffffff;
+}

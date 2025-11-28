@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sell a Book — BookHub</title>
+
+<style>
+:root {
+  --navy: #051933;
+  --gold: #f5c400;
+  --white: #ffffff;
+}
+
+body {
+  margin: 0;
+  background: var(--navy);
+  font-family: "Playfair Display", serif;
+  color: var(--white);
+}
+
+.container {
+  max-width: 500px;
+  margin: 70px auto;
+  padding: 30px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 14px;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+h1 {
+  text-align: center;
+  font-size: 36px;
+  color: var(--gold);
+}
+
+input, select {
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+}
+
+button {
+  width: 100%;
+  background: var(--gold);
+  padding: 12px;
+  margin-top: 11px;
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--navy);
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+a {
+  display: block;
+  text-align: center;
+  margin-top: 15px;
+  color: var(--gold);
+  font-size: 17px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Sell Your Book</h1>
+
+  <form id="sellForm">
+    <input type="text" id="title" placeholder="Book Title" required />
+    <input type="text" id="author" placeholder="Author Name" required />
+
+    <select id="dept" required>
+      <option value="">Select Department</option>
+      <option value="CSE">CSE</option>
+      <option value="ECE">ECE</option>
+      <option value="EEE">EEE</option>
+      <option value="CIVIL">CIVIL</option>
+      <option value="MECH">MECH</option>
+    </select>
+
+    <input type="number" id="price" placeholder="Price (₹)" required />
+
+    <label style="color:var(--gold); font-size:18px;">Upload Book Cover:</label>
+    <input type="file" id="image" accept="image/*" required />
+
+    <button type="submit">Submit Book</button>
+  </form>
+
+  <a href="main.html">⬅ Back to Main</a>
+</div>
+
+
+<script>
+// SELL FORM
+document.getElementById("sellForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const title = document.getElementById("title").value.trim();
+  const author = document.getElementById("author").value.trim();
+  const dept = document.getElementById("dept").value;
+  const price = Number(document.getElementById("price").value);
+  const imgFile = document.getElementById("image").files[0];
+
+  if (!imgFile) {
+    alert("Please upload a book cover!");
+    return;
+  }
+
+  // Convert image → Base64 URL
+  const reader = new FileReader();
+  reader.readAsDataURL(imgFile);
+
+  reader.onload = function() {
+    const cover = reader.result;
+
+    const newBook = {
+      id: "user_" + Math.floor(Math.random()*1e9),
+      title,
+      author,
+      dept,
+      price,
+      cover
+    };
+
+    // Add to sold books (catalogue.js handles it)
+    window.bookhub.addSoldBook(newBook);
+
+    alert("Book submitted successfully!");
+    window.location.href = "catalogue.html?dept=" + dept;
+  };
+
+  reader.onerror = function() {
+    alert("Image upload error!");
+  };
+});
+</script>
+
+</body>
+</html>
